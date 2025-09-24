@@ -2,345 +2,573 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
+    <title>For Fah ✨ - รักฟ้ามากที่สุดในโลก</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Fah</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+        
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
 
         body {
-            height: 100vh;
-            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
-            background-size: 400% 400%;
-            animation: gradientShift 8s ease infinite;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Arial', sans-serif;
+            margin: 0;
             overflow: hidden;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .container {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            font-family: 'Poppins', sans-serif;
             position: relative;
+            min-height: 100vh;
+            perspective: 1000px;
+        }
+
+        /* Floating particles background */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Main content container */
+        .content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Heart container with enhanced effects */
+        #heart-container {
+            position: relative;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 50px rgba(255, 20, 147, 0.7));
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        #heart-img {
+            width: 280px;
+            height: 280px;
+            animation: heartBeat 3s ease-in-out infinite, float3d 6s ease-in-out infinite;
+            transition: all 0.5s ease;
             cursor: pointer;
+            transform-style: preserve-3d;
         }
 
-        .gift-box {
-            width: 150px;
-            height: 150px;
-            background: linear-gradient(135deg, #ff3e8e, #8b5cf6);
-            border-radius: 20px;
-            position: relative;
-            transition: transform 0.3s ease;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .gift-box:hover {
-            transform: scale(1.1) rotateY(10deg);
-        }
-
-        .gift-bow {
-            width: 60px;
-            height: 40px;
-            background: linear-gradient(135deg, #ffb347, #ff6b6b);
-            border-radius: 50px 50px 20px 20px;
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        .gift-bow::before {
-            content: '';
-            width: 20px;
-            height: 20px;
-            background: linear-gradient(135deg, #ffb347, #ff6b6b);
-            border-radius: 50%;
-            position: absolute;
-            top: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .ribbon-v {
-            width: 8px;
-            height: 100%;
-            background: linear-gradient(180deg, #ffb347, #ff6b6b);
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-        }
-
-        .ribbon-h {
-            width: 100%;
-            height: 8px;
-            background: linear-gradient(90deg, #ffb347, #ff6b6b);
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-        }
-
-        .gift-lid {
-            width: 150px;
-            height: 75px;
-            background: linear-gradient(135deg, #ff3e8e, #8b5cf6);
-            border-radius: 20px 20px 5px 5px;
-            position: absolute;
-            top: 0;
-            left: 0;
-            transform-origin: bottom;
-            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            z-index: 10;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .opened .gift-lid {
-            transform: rotateX(-120deg) translateY(-20px);
-        }
-
-        .surprise {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            opacity: 0;
-            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            z-index: 5;
-        }
-
-        .opened .surprise {
-            transform: translate(-50%, -80%) scale(1.5);
-            opacity: 1;
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {
-                transform: translate(-50%, -80%) scale(1.5) translateY(0);
+        @keyframes heartBeat {
+            0%, 100% { 
+                transform: scale(1) rotateY(0deg);
+                filter: drop-shadow(0 0 30px rgba(255, 105, 180, 0.8)) hue-rotate(0deg);
             }
-            40% {
-                transform: translate(-50%, -80%) scale(1.5) translateY(-20px);
+            25% { 
+                transform: scale(1.08) rotateY(10deg);
+                filter: drop-shadow(0 0 40px rgba(255, 105, 180, 1)) hue-rotate(90deg);
             }
-            60% {
-                transform: translate(-50%, -80%) scale(1.5) translateY(-10px);
+            50% { 
+                transform: scale(1.15) rotateY(0deg);
+                filter: drop-shadow(0 0 50px rgba(255, 105, 180, 1)) hue-rotate(180deg);
+            }
+            75% { 
+                transform: scale(1.08) rotateY(-10deg);
+                filter: drop-shadow(0 0 40px rgba(255, 105, 180, 1)) hue-rotate(270deg);
             }
         }
 
-        .middle-finger {
-            font-size: 80px;
-            color: #FFD700;
-            text-shadow: 
-                0 0 10px #ff3e8e,
-                0 0 20px #8b5cf6,
-                0 0 30px #4ecdc4;
-            animation: glow 1.5s ease-in-out infinite alternate;
+        @keyframes float3d {
+            0%, 100% { transform: translateY(0px) rotateX(0deg); }
+            50% { transform: translateY(-20px) rotateX(10deg); }
         }
 
-        @keyframes glow {
-            from {
-                text-shadow: 
-                    0 0 10px #ff3e8e,
-                    0 0 20px #8b5cf6,
-                    0 0 30px #4ecdc4;
-            }
-            to {
-                text-shadow: 
-                    0 0 20px #ff3e8e,
-                    0 0 30px #8b5cf6,
-                    0 0 40px #4ecdc4,
-                    0 0 50px #ffb347;
-            }
-        }
-
-        .message {
-            position: absolute;
-            top: 200px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: white;
-            font-size: 24px;
-            font-weight: bold;
+        /* Text elements with enhanced styling */
+        .text-element {
+            color: #fff;
+            font-weight: 700;
             text-align: center;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.8), 0 0 40px rgba(255, 105, 180, 0.6);
+            z-index: 4;
             opacity: 0;
-            transition: opacity 0.5s ease;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: slideInGlow 1.5s ease-out forwards;
+            margin: 15px 0;
+            max-width: 90%;
+            padding: 15px 25px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
         }
 
-        .opened .message {
-            opacity: 1;
-            animation: fadeInUp 1s ease;
+        #anniversary-text {
+            font-size: 32px;
+            animation-delay: 0.5s;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border: 2px solid rgba(255, 105, 180, 0.5);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
         }
 
-        @keyframes fadeInUp {
-            from {
+        #NameFan-text {
+            font-size: 28px;
+            animation-delay: 1s;
+            font-family: 'Dancing Script', cursive;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        #Emo-text {
+            font-size: 24px;
+            cursor: pointer;
+            animation-delay: 1.5s;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(0, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .text-element:hover {
+            transform: scale(1.05) translateZ(20px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.5);
+        }
+
+        @keyframes slideInGlow {
+            0% {
                 opacity: 0;
-                transform: translateX(-50%) translateY(20px);
+                transform: translateY(50px) rotateX(-90deg);
             }
-            to {
+            100% {
                 opacity: 1;
-                transform: translateX(-50%) translateY(0);
+                transform: translateY(0) rotateX(0deg);
             }
         }
 
-        .sparkles {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
+        /* Popup styling */
+        #popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0) rotateX(90deg);
+            background: rgba(20, 20, 30, 0.95);
+            backdrop-filter: blur(25px);
+            padding: 40px 50px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(255, 105, 180, 0.5), 
+                        0 0 0 1px rgba(255, 105, 180, 0.3),
+                        inset 0 0 20px rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #fff;
+            font-size: 22px;
+            z-index: 100;
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.5);
+            opacity: 0;
+            max-width: 90vw;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 2px solid rgba(255, 105, 180, 0.5);
+            transform-style: preserve-3d;
         }
 
+        #popup.show {
+            transform: translate(-50%, -50%) scale(1) rotateX(0deg);
+            opacity: 1;
+        }
+
+        #popup-content {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-weight: 400;
+            transform: translateZ(30px);
+        }
+
+        #popup-content h3 {
+            color: #ff69b4;
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.8);
+        }
+
+        #popup-content p {
+            margin: 15px 0;
+            opacity: 0.9;
+        }
+
+        #close-popup {
+            margin-top: 20px;
+            padding: 15px 30px;
+            border: none;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+            transform: translateZ(20px);
+        }
+
+        #close-popup:hover {
+            transform: translateY(-5px) translateZ(30px);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.7);
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+        }
+
+        /* Blur effect for background when popup is open */
+        .blur {
+            filter: blur(15px) brightness(0.7);
+            transition: filter 0.8s ease;
+        }
+
+        /* Floating love messages */
+        .love-message {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 20px;
+            font-weight: 600;
+            opacity: 0;
+            animation: floatUpSmooth 15s linear infinite;
+            white-space: nowrap;
+            user-select: none;
+            pointer-events: none;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+            font-family: 'Dancing Script', cursive;
+            z-index: 1;
+        }
+
+        @keyframes floatUpSmooth {
+            0% { 
+                transform: translateY(100vh) rotate(0deg) scale(0.5); 
+                opacity: 0; 
+            }
+            10% { opacity: 0.8; transform: scale(1); }
+            90% { opacity: 0.8; }
+            100% { 
+                transform: translateY(-100px) rotate(360deg) scale(0.5); 
+                opacity: 0; 
+            }
+        }
+
+        /* Sparkle effects */
         .sparkle {
             position: absolute;
-            width: 4px;
-            height: 4px;
-            background: white;
+            width: 6px;
+            height: 6px;
+            background: #fff;
             border-radius: 50%;
-            opacity: 0;
-        }
-
-        .opened .sparkle {
             animation: sparkle 2s infinite;
+            pointer-events: none;
+            z-index: 1;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
         }
 
         @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
+        }
+
+        /* Heart explosion effect */
+        .mini-heart {
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+            font-size: 24px;
+            animation: heartExplode 2s ease-out forwards;
+        }
+
+        @keyframes heartExplode {
             0% {
-                opacity: 0;
-                transform: scale(0) rotate(0deg);
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0) rotate(0deg);
             }
             50% {
                 opacity: 1;
-                transform: scale(1) rotate(180deg);
+                transform: translate(
+                    calc(-50% + ${Math.random() * 200 - 100}px), 
+                    calc(-50% + ${Math.random() * 200 - 100}px)
+                ) scale(1.5) rotate(180deg);
             }
             100% {
                 opacity: 0;
-                transform: scale(0) rotate(360deg);
+                transform: translate(
+                    calc(-50% + ${Math.random() * 400 - 200}px), 
+                    calc(-50% + ${Math.random() * 400 - 200}px)
+                ) scale(0) rotate(360deg);
             }
         }
 
-        .click-hint {
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            #heart-img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .text-element {
+                font-size: 18px !important;
+                width: 95%;
+                padding: 12px 20px;
+            }
+
+            #anniversary-text {
+                font-size: 22px !important;
+            }
+
+            #NameFan-text {
+                font-size: 20px !important;
+            }
+
+            #Emo-text {
+                font-size: 18px !important;
+            }
+
+            #popup {
+                font-size: 18px;
+                padding: 25px 30px;
+            }
+
+            #popup-content {
+                font-size: 16px;
+            }
+
+            .love-message {
+                font-size: 16px;
+            }
+        }
+
+        /* Loading animation */
+        .fade-in {
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Floating decorative elements */
+        .floating-element {
             position: absolute;
-            bottom: -50px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: white;
-            font-size: 16px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-            animation: pulse 2s infinite;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatAround 20s infinite linear;
+            opacity: 0.7;
         }
 
-        @keyframes pulse {
-            0% { opacity: 0.7; }
-            50% { opacity: 1; }
-            100% { opacity: 0.7; }
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, 100px) rotate(90deg); }
+            50% { transform: translate(200px, 0) rotate(180deg); }
+            75% { transform: translate(100px, -100px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
         }
 
-        .opened .click-hint {
-            display: none;
+        /* Special effects for text */
+        .glow-text {
+            text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
         }
     </style>
 </head>
-<body>
-    <div class="container" id="giftContainer">
-        <div class="gift-box">
-            <div class="ribbon-v"></div>
-            <div class="ribbon-h"></div>
-            
-            <div class="gift-lid">
-                <div class="gift-bow"></div>
-            </div>
-            
-            <div class="surprise">
-                <div class="middle-finger">🖕</div>
-            </div>
+<body class="fade-in">
+    <!-- Particles.js container -->
+    <div id="particles-js"></div>
+
+    <!-- Floating decorative elements -->
+    <div class="floating-element" style="top: 10%; left: 5%; font-size: 40px;">💖</div>
+    <div class="floating-element" style="top: 20%; right: 10%; font-size: 30px;">✨</div>
+    <div class="floating-element" style="bottom: 15%; left: 15%; font-size: 35px;">🌟</div>
+    <div class="floating-element" style="bottom: 25%; right: 5%; font-size: 45px;">💕</div>
+
+    <div class="content">
+        <div id="heart-container">
+            <img id="heart-img" src="https://cdn-icons-png.flaticon.com/512/833/833472.png" alt="Heart">
         </div>
         
-        <div class="sparkles">
-            <div class="sparkle" style="top: 20%; left: 20%; animation-delay: 0s;"></div>
-            <div class="sparkle" style="top: 30%; right: 20%; animation-delay: 0.3s;"></div>
-            <div class="sparkle" style="bottom: 30%; left: 30%; animation-delay: 0.6s;"></div>
-            <div class="sparkle" style="bottom: 20%; right: 30%; animation-delay: 0.9s;"></div>
-            <div class="sparkle" style="top: 40%; left: 60%; animation-delay: 1.2s;"></div>
-            <div class="sparkle" style="bottom: 40%; right: 60%; animation-delay: 1.5s;"></div>
-        </div>
-        
-        <div class="message">
-            สำหรับเธอโดยเฉพาะ<br>
-            <span style="font-size: 18px;">ชอบมั้ย</span>
-        </div>
-        
-        <div class="click-hint">👆 คลิกเพื่อเปิดของขวัญ</div>
+        <div id="anniversary-text" class="text-element">I LOVE YOU EVERYDAY AND I WILL LOVE YOU FOREVER ✨</div>
+        <div id="NameFan-text" class="text-element">รักฟ้ามากๆเลยนะครับ eiei^.^ 💕</div>
+        <div id="Emo-text" class="text-element">📮 จดหมายสำหรับหมู ✉️</div>
     </div>
 
+    <div id="popup">
+        <div id="popup-content">
+            <h3>💖 ข้อความพิเศษสำหรับฟ้า 💖</h3>
+            <p>โน่รักฟ้ามากๆเลยนะทุกครั้งที่ทะเลาะเป็นเพราะโน่หวงและน้อยใจฟ้า</p>
+            <p>ตั้งแต่มีฟ้าเข้ามาในชีวิตทุกสิ่งดูมีสีสันมากขึ้น 🌈</p>
+            <p>รักฟ้ามากกว่าดวงดาวบนท้องฟ้า ⭐</p>
+            <p>โน่จะรักและดูแลฟ้าไปตลอดกาล 💫</p>
+            <p>ไม่ว่าจะเกิดอะไรขึ้นฟ้าจะอยู่ในใจโน่เสมอ 💕</p>
+            <div style="margin: 25px 0; font-size: 30px;" class="glow-text">💐 💖 🌹 💕 ✨</div>
+        </div>
+        <button id="close-popup">ปิดข้อความ 💕</button>
+    </div>
+
+    <!-- Include Particles.js library -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
     <script>
-        const container = document.getElementById('giftContainer');
-        let isOpened = false;
-
-        container.addEventListener('click', function() {
-            if (!isOpened) {
-                container.classList.add('opened');
-                isOpened = true;
-                
-                // เพิ่มเสียงเอฟเฟกต์ (ถ้าต้องการ)
-                // const audio = new Audio('surprise-sound.mp3');
-                // audio.play();
+        // Initialize particles.js
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 100, density: { enable: true, value_area: 800 } },
+                color: { value: "#ff69b4" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#ff69b4",
+                    opacity: 0.3,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
             }
         });
 
-        // รีเซ็ตเมื่อคลิกที่พื้นหลัง
-        document.body.addEventListener('click', function(e) {
-            if (e.target === document.body && isOpened) {
-                container.classList.remove('opened');
-                isOpened = false;
-            }
-        });
+        // Create floating love messages
+        const loveMessages = [
+            'I Love Fah ❤️', 'รักฟ้า 💕', 'Forever 💫', 'My Heart 💖', 
+            'Together 🌟', 'Sweet Love 🍯', 'Beautiful 🌹', 'Angel 👼', 
+            'Precious 💎', 'Happiness 😊', 'Dreams ✨', 'Passion 🔥',
+            'Destiny 💫', 'Soulmate 💞', 'Eternity ∞', 'Bliss 😇'
+        ];
 
-        // เพิ่มอนิเมชั่นเกล็ดหิมะ
-        function createFloatingElements() {
-            const colors = ['❄️', '✨', '⭐', '💫'];
-            
-            setInterval(() => {
-                const element = document.createElement('div');
-                element.innerHTML = colors[Math.floor(Math.random() * colors.length)];
-                element.style.position = 'absolute';
-                element.style.left = Math.random() * 100 + 'vw';
-                element.style.top = '-50px';
-                element.style.fontSize = Math.random() * 20 + 10 + 'px';
-                element.style.opacity = Math.random() * 0.5 + 0.3;
-                element.style.pointerEvents = 'none';
-                element.style.zIndex = '1';
-                
-                document.body.appendChild(element);
-                
-                const duration = Math.random() * 3000 + 3000;
-                element.animate([
-                    { transform: 'translateY(0) rotate(0deg)' },
-                    { transform: `translateY(${window.innerHeight + 100}px) rotate(360deg)` }
-                ], {
-                    duration: duration,
-                    easing: 'linear'
-                });
-                
-                setTimeout(() => {
-                    if (element.parentNode) {
-                        element.parentNode.removeChild(element);
-                    }
-                }, duration);
-            }, 1000);
+        for (let i = 0; i < 50; i++) {
+            const loveMessage = document.createElement('div');
+            loveMessage.className = 'love-message';
+            loveMessage.textContent = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+            loveMessage.style.left = Math.random() * 100 + '%';
+            loveMessage.style.top = Math.random() * 100 + '%';
+            loveMessage.style.animationDelay = (Math.random() * 20) + 's';
+            loveMessage.style.fontSize = (Math.random() * 10 + 16) + 'px';
+            loveMessage.style.color = `hsl(${Math.random() * 60 + 300}, 80%, 80%)`;
+            document.body.appendChild(loveMessage);
         }
-        
-        createFloatingElements();
+
+        // Create sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            sparkle.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+
+        setInterval(createSparkle, 200);
+
+        // Enhanced popup functionality
+        const popup = document.getElementById('popup');
+        const content = document.querySelector('.content');
+        const particles = document.getElementById('particles-js');
+
+        document.getElementById('Emo-text').addEventListener('click', () => {
+            popup.classList.add('show');
+            content.classList.add('blur');
+            particles.classList.add('blur');
+            
+            // Add sparkle effect when opening popup
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => createSparkle(), i * 100);
+            }
+        });
+
+        document.getElementById('close-popup').addEventListener('click', () => {
+            popup.classList.remove('show');
+            content.classList.remove('blur');
+            particles.classList.remove('blur');
+        });
+
+        // Click outside to close
+        popup.addEventListener('click', (e) => {
+            if (e.target === popup) {
+                document.getElementById('close-popup').click();
+            }
+        });
+
+        // Add interactive heart click effect
+        document.getElementById('heart-img').addEventListener('click', () => {
+            const heart = document.getElementById('heart-img');
+            
+            // Reset animation for immediate effect
+            heart.style.animation = 'none';
+            setTimeout(() => {
+                heart.style.animation = 'heartBeat 3s ease-in-out infinite, float3d 6s ease-in-out infinite';
+            }, 10);
+            
+            // Create explosion of hearts
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const miniHeart = document.createElement('div');
+                    miniHeart.className = 'mini-heart';
+                    miniHeart.innerHTML = '💖';
+                    miniHeart.style.left = '50%';
+                    miniHeart.style.top = '50%';
+                    miniHeart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    document.body.appendChild(miniHeart);
+                    
+                    setTimeout(() => miniHeart.remove(), 2000);
+                }, i * 100);
+            }
+            
+            // Create additional sparkles
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createSparkle(), i * 150);
+            }
+        });
+
+        // Add mouse move parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 20 - 10;
+            const y = (e.clientY / window.innerHeight) * 20 - 10;
+            
+            document.querySelector('.content').style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        // Add scroll effect for text elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            
+            document.querySelector('.content').style.transform = `translateY(${rate}px)`;
+        });
+
+        // Add keyboard interaction
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('close-popup').click();
+            } else if (e.key === 'Enter' && !popup.classList.contains('show')) {
+                document.getElementById('Emo-text').click();
+            }
+        });
     </script>
 </body>
 </html>
